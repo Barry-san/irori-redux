@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+    --font-noto: "Noto Sans", sans-serif;
+    --font-mono: "Noto Sans Mono", monospace;
+    --font-display: "Noto Serif", serif;
+}
+
+@keyframes expand {
+    0% {
+        gap: initial;
+    }
+
+    100% {
+        gap: 3rem;
+    }
+}
+
+.login-btn-animate {
+    animation: expand both;
+}
+
+.overlay {
+    overflow: hidden;
+}
+
+.overlay::before {
+    content: "";
+    position: absolute;
+    backdrop-filter: invert(100%);
+    -webkit-backdrop-filter: invert(100%);
+    inset: 0;
+    border-radius: 4rem;
+    translate: 0 100%;
+    transition: all linear 0.15s;
+}
+
+.overlay:hover::before {
+    translate: 0 0;
+}
