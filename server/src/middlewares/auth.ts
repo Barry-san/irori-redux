@@ -14,9 +14,6 @@ export const isAuthenticated = createMiddleware<{
   const accessToken = getCookie(c, "accessToken");
   const refreshToken = getCookie(c, "refreshToken");
 
-  console.log("access token: ", accessToken);
-  console.log("refresh token: ", refreshToken);
-
   if (!accessToken || !refreshToken) {
     throw new HTTPException(StatusCodes.UNAUTHORIZED, {
       message: "please log in to continue",
@@ -28,7 +25,6 @@ export const isAuthenticated = createMiddleware<{
       accessToken,
       Jose.base64url.decode(ENV.JWT_SECRET),
     );
-    console.log(user);
     c.set("user", {
       userId: user.payload.userId as number,
       username: user.payload.username as string,

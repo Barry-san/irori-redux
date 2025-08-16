@@ -1,12 +1,14 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type { ApiResponse } from "shared/dist";
-import { authRoute as authRoutes } from "./users/auth/auth.handlers";
+import { authRoute as authRoutes } from "./features/auth/auth.handlers";
 import { HTTPException } from "hono/http-exception";
 import { ZodError } from "zod";
 import { StatusCodes } from "http-status-codes";
-import { draftRoute } from "./drafts/draft.handlers";
-import { postRoutes } from "./posts/post.handlers";
+import { draftRoute } from "./features/drafts/draft.handlers";
+import { postRoutes } from "./features/posts/post.handlers";
+import { userRoute } from "./features/users/user.handlers";
+import { commentRoutes } from "./features/comments/comment.handlers";
 
 export const app = new Hono()
   .basePath("/api/v1")
@@ -24,9 +26,11 @@ export const app = new Hono()
     return c.json(data, { status: 200 });
   });
 
-app.route("/", draftRoute);
 app.route("/", authRoutes);
+app.route("/", userRoute);
 app.route("/", postRoutes);
+app.route("/", draftRoute);
+app.route("/", commentRoutes);
 
 app.onError((err, c) => {
   console.log(err);

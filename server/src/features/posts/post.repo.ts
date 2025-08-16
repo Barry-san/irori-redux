@@ -8,6 +8,7 @@ type CreatePostData = {
   content: string;
   authorName: string;
   authorId: number;
+  coverImage: string;
 };
 
 function createPost(data: CreatePostData) {

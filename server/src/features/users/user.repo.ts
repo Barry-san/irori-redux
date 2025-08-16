@@ -9,9 +9,27 @@ function getUser(userId: number) {
       id: true,
       username: true,
       createdAt: true,
+      profileImage: true,
     },
   });
   return user;
 }
 
-export default { getUser };
+function updateUser(
+  uid: number,
+  userdata: { username?: string; profileImage?: string },
+) {
+  const user = db
+    .update(userTable)
+    .set(userdata)
+    .where(eq(userTable.id, uid))
+    .returning({
+      id: userTable.id,
+      username: userTable.username,
+      profileImage: userTable.profileImage,
+    });
+
+  return user;
+}
+
+export default { getUser, updateUser };

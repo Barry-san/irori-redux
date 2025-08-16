@@ -22,6 +22,7 @@ export const postTable = pgTable("post", {
   title: varchar({ length: 255 }).notNull(),
   authorName: varchar({ length: 50 }),
   authorId: integer().references(() => userTable.id),
+  coverImage: text().notNull(),
   content: text().notNull(),
   createdAt: timestamp().defaultNow(),
 });
@@ -40,4 +41,5 @@ export const commentTable = pgTable("comment", {
   authorId: integer().references(() => userTable.id),
   postId: integer().references(() => postTable.id),
   content: varchar({ length: 400 }),
+  createdAt: timestamp().defaultNow(),
 });

@@ -6,6 +6,7 @@ type CreatePostData = {
   content: string;
   authorName: string;
   authorId: number;
+  coverImage: string;
 };
 
 async function createPost(postData: CreatePostData) {
