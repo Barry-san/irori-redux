@@ -5,11 +5,11 @@ import { RegisterForm } from "./RegisterForm";
 export default function SignUpPage() {
   return (
     <AuthLayout>
-      <h1 className="font-display text-3xl underline">Sign up</h1>
+      <h1 className="font-display text-3xl underline text-center">Sign up</h1>
       <RegisterForm />
-      <p className="text-sm">
+      <p className="text-sm text-center">
         Already have an account?{" "}
-        <Link to={"/signup"} className="underline">
+        <Link to={"/login"} className="underline">
           log in
         </Link>
       </p>

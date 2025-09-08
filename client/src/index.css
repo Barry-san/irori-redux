@@ -1,11 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap");
-
 @import "tailwindcss";
 
+:root {
+    color-scheme: light dark;
+    background-color: var(--color-background);
+}
+
 @theme {
-    --font-noto: "Noto Sans", sans-serif;
-    --font-mono: "Noto Sans Mono", monospace;
-    --font-display: "Noto Serif", serif;
+    --font-noto: "Supreme", sans-serif;
+    --font-mono: "Supreme", monospace;
+    --font-display: "Supreme", serif;
+    --color-background: light-dark(hsl(0 0 95%), hsl(0 0 5%));
+    --color-background-200: light-dark(hsl(0 0 85%), hsl(0 0 15%));
+    --color-foreground: light-dark(hsl(0 0 5%), hsl(0 0 95%));
+    --color-foreground-200: light-dark(hsl(0 0 10%), hsl(0 0 85%));
+}
+
+@layer base {
+    button {
+        cursor: pointer;
+    }
 }
 
 @keyframes expand {
@@ -39,4 +52,33 @@
 
 .overlay:hover::before {
     translate: 0 0;
+}
+
+p.lines::before {
+    content: "";
+    position: absolute;
+    top: 0.5lh;
+    left: 57%;
+    width: 45%;
+    height: 1px;
+    background-color: black;
+}
+
+p.lines::after {
+    content: "";
+    position: absolute;
+    top: 0.5lh;
+    right: 57%;
+    width: 45%;
+    height: 1px;
+    background-color: black;
+}
+
+.ProseMirror {
+    h1 {
+        font-size: 1.5rem;
+    }
+    h2 {
+        font-size: 1.25rem;
+    }
 }

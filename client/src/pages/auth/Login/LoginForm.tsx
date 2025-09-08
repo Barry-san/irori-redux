@@ -2,7 +2,9 @@ import { InputField } from "../components/InputField";
 import { useForm } from "react-hook-form";
 import { useLogin } from "./hooks/useLogin";
 import { useNavigate } from "react-router-dom";
-import { REQUIRED_FIELD_MESSAGE } from "../../../../constants";
+import { REQUIRED_FIELD_MESSAGE } from "@client/constants";
+import { useAuthContext } from "@client/context/AuthContext";
+import { toast } from "sonner";
 
 type LoginProps = {
   email: string;
@@ -11,21 +13,29 @@ type LoginProps = {
 
 export function LoginForm() {
   const { mutate, isPending } = useLogin();
+  const { setUser } = useAuthContext()!;
   const navigate = useNavigate();
 
   function login(data: LoginProps) {
     mutate(data, {
-      onSuccess: () => {
+      onSuccess: (payload) => {
+        localStorage.setItem("currentUser", JSON.stringify(payload.data.data));
+        setUser(payload.data.data);
         navigate("/");
       },
-      onError: (e) => console.log(e),
+      onError: (e) => {
+        toast.error("Log in failed.", {
+          description: "Check your connection and try again ",
+        });
+        console.log(e);
+      },
     });
   }
 
   const { register, handleSubmit, formState } = useForm<LoginProps>();
   const { errors } = formState;
   return (
-    <form className="grid gap-4 p-4 w-full" onSubmit={handleSubmit(login)}>
+    <form className="grid gap-4 w-full" onSubmit={handleSubmit(login)}>
       <div className="grid grid-flow-row gap-2">
         <label className="font-mono">Email</label>
         <InputField

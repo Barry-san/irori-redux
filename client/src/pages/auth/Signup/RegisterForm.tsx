@@ -1,6 +1,6 @@
 import { useForm, UseFormRegisterReturn } from "react-hook-form";
 import { InputField } from "../components/InputField";
-import { REQUIRED_FIELD_MESSAGE } from "../../../../constants";
+import { REQUIRED_FIELD_MESSAGE } from "@client/constants";
 import { HTMLInputTypeAttribute } from "react";
 import { useRegister } from "./hooks/useRegister";
 import { toast } from "sonner";

@@ -1,22 +1,28 @@
-import { RouteObject, useRoutes } from "react-router-dom";
-import Landing from "../pages/Landing";
-import LoginPage from "../pages/auth/Login";
-import SignUpPage from "../pages/auth/Signup";
+import { useRoutes } from "react-router-dom";
+import FeedPage from "../pages/feed";
+import NotFoundPage from "@client/common/404";
+import { publicRoutes } from "./public";
+import { protectedRoutes } from "./protected";
+import { useAuthContext } from "@client/context/AuthContext";
+import { PostPage } from "@client/pages/post";
 
-const publicRoutes: RouteObject[] = [
-  { path: "/login", element: <LoginPage /> },
-  {
-    path: "/signup",
-    element: <SignUpPage />,
-  },
-
+const commonRoutes = [
   {
     path: "/",
-    element: <Landing />,
+    element: <FeedPage />,
+  },
+  {
+    path: "/posts/:id",
+    element: <PostPage />,
+  },
+  {
+    path: "/*",
+    element: <NotFoundPage />,
   },
 ];
 
 export function AppRoutes() {
-  return <>{useRoutes(publicRoutes)}</>;
+  const auth = useAuthContext();
+  const renderedRoutes = auth?.user ? protectedRoutes : publicRoutes;
+  return <>{useRoutes([...renderedRoutes, ...commonRoutes])}</>;
 }
-// export const routes = useRoutes(publicRoutes);

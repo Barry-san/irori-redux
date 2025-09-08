@@ -1,3 +1,4 @@
+import { useGithub } from "./hooks/useGithubLogin";
 export default function AuthLayout({
   children,
 }: {
@@ -5,14 +6,41 @@ export default function AuthLayout({
 }) {
   return (
     <main className="grid grid-flow-col min-h-screen gap-4">
-      <div className="bg-cover flex flex-col gap-4 font-mono items-center justify-center">
-        <p>Irori</p>
-        <img src={"/auth-banner.webp"} />
-        <p>where thoughts are laid to rest</p>
-      </div>
-      <article className="p-10 flex flex-col gap-4 items-center justify-center">
+      <article className="p-10 grid gap-4 md:gap-8 place-content-center">
         {children}
+        <div>
+          <p className="text-sm md:text-base lg:text-xl lines relative text-center">
+            OR
+          </p>
+        </div>
+
+        <OauthContainer />
       </article>
     </main>
+  );
+}
+
+function OauthContainer() {
+  const { mutate } = useGithub();
+  return (
+    <div className="grid gap-4">
+      <button
+        onClick={() => mutate()}
+        title="github login"
+        className="px-2 py-1 bg-background text-foreground flex gap-4 items-center justify-between border"
+      >
+        <span>Login with Github </span>{" "}
+        <img src={"/logos/github.svg"} alt="github logo" />
+      </button>
+
+      <button
+        onClick={() => mutate()}
+        title="google login"
+        className="px-2 py-1 bg-background text-foreground flex gap-4 items-center justify-between border"
+      >
+        <span>Login with Google </span>{" "}
+        <img src={"/logos/google.svg"} alt="github logo" />
+      </button>
+    </div>
   );
 }
