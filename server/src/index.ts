@@ -9,28 +9,25 @@ import { draftRoute } from "./features/drafts/draft.handlers";
 import { postRoutes } from "./features/posts/post.handlers";
 import { userRoute } from "./features/users/user.handlers";
 import { commentRoutes } from "./features/comments/comment.handlers";
+import { uploadRoute } from "./features/upload/upload.handlers";
+import { followRoutes } from "./features/follow/follow.handlers";
 
 export const app = new Hono()
   .basePath("/api/v1")
-  .use(cors())
-  .get("/", (c) => {
-    return c.text("Hello Hono!");
-  })
+  .use(
+    cors({
+      origin: ["http://localhost:5173"],
+      credentials: true,
+    }),
+  )
 
-  .get("/hello", async (c) => {
-    const data: ApiResponse = {
-      message: "Hello BHVR!",
-      success: true,
-    };
-
-    return c.json(data, { status: 200 });
-  });
-
-app.route("/", authRoutes);
-app.route("/", userRoute);
-app.route("/", postRoutes);
-app.route("/", draftRoute);
-app.route("/", commentRoutes);
+  .route("/", authRoutes)
+  .route("/", userRoute)
+  .route("/", followRoutes)
+  .route("/", postRoutes)
+  .route("/", draftRoute)
+  .route("/", commentRoutes)
+  .route("/", uploadRoute);
 
 app.onError((err, c) => {
   console.log(err);
@@ -48,4 +45,4 @@ app.onError((err, c) => {
 });
 export default app;
 
-type app = typeof app;
+export type AppType = typeof app;

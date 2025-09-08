@@ -5,20 +5,20 @@ import z from "zod";
 import { isAuthenticated } from "@server/middlewares/auth";
 import { validator } from "hono/validator";
 
-export const postRoutes = new Hono().basePath("/posts");
+export const postRoutes = new Hono()
+  .basePath("/posts")
 
-postRoutes
   .get("/", async (c) => {
     const page = c.req.query("page");
     const pageNumber = z.coerce.number().positive().default(1).parse(page);
-    const posts = await postServices.getAllPosts(pageNumber);
-    return c.json({ data: posts });
+    const userPosts = await postServices.getAllPosts(pageNumber);
+    return c.json({ data: userPosts });
   })
   .get("/me", isAuthenticated, async (c) => {
     const user = c.get("user");
     const posts = await postServices.getUserPosts(user.userId);
     return c.json({
-      data: posts,
+      data: { ...posts },
     });
   })
   .get("/:id", async (c) => {
@@ -26,9 +26,6 @@ postRoutes
     const post = await postServices.getPost(postId);
     return c.json({
       data: post,
-      relationships: {
-        author: `/users/${post?.authorId}`,
-      },
     });
   })
 
@@ -46,4 +43,14 @@ postRoutes
       });
       return c.json({ data: res });
     },
-  );
+  )
+
+  .delete("/:id", isAuthenticated, async (c) => {
+    const postId = z.coerce.number().parse(c.req.param("id"));
+    const currentUser = c.get("user");
+    await postServices.deletePost({
+      postId,
+      userId: currentUser.userId,
+    });
+    return c.json({});
+  });

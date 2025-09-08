@@ -5,10 +5,11 @@ import { setCookie } from "hono/cookie";
 import authService from "./auth.services";
 import { loginSchema, signupSchema } from "@server/schema/authSchema";
 import { StatusCodes } from "http-status-codes";
+import { githubAuth } from "@hono/oauth-providers/github";
+import { ENV } from "server/ENV";
 
-export const authRoute = new Hono().basePath("/auth");
-
-authRoute
+export const authRoute = new Hono()
+  .basePath("/auth")
   .post(
     "/signup",
     validator("json", (values) => {
@@ -40,7 +41,13 @@ authRoute
       setCookie(c, "accessToken", response.accessToken);
       setCookie(c, "refreshToken", response.refreshToken, { httpOnly: true });
       return c.json(
-        { data: { ...response, refreshToken: undefined } },
+        {
+          data: {
+            ...response,
+            refreshToken: undefined,
+            accessToken: undefined,
+          },
+        },
         { status: StatusCodes.OK },
       );
     },
@@ -55,6 +62,31 @@ authRoute
         message: "User Logged out",
       },
     });
-  });
+  })
+
+  .get(
+    "/github",
+    githubAuth({
+      client_id: ENV.GITHUB_CLIENT_ID,
+      client_secret: ENV.GITHUB_SECRET_KEY,
+      scope: ["user"],
+      redirect_uri: "http://localhost:3000/api/v1/auth/github",
+    }),
+    (c) => {
+      const token = c.get("token");
+      const grantedScopes = c.get("granted-scopes");
+      const user = c.get("user-github");
+
+      console.log(user);
+
+      return c.json({
+        token,
+        grantedScopes,
+        user,
+      });
+    },
+  );
 
 type authType = typeof authRoute;
+
+declare const l: authType;

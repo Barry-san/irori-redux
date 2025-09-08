@@ -9,7 +9,6 @@
   - Use JSON:API standards
   - Learn Hono
   - Use Bun
-  - Use Supabase for auth and storage
   - Redis?
 
 ## Functional Requirements:

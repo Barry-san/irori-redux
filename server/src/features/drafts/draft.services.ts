@@ -1,12 +1,14 @@
 import { HTTPException } from "hono/http-exception";
 import draftRepo from "./draft.repo";
 import { StatusCodes } from "http-status-codes";
-import { ERROR_MESSAGES } from "@server/constants";
+import { ERROR_MESSAGES, NUMBER_OF_ITEMS_PER_PAGE } from "@server/constants";
+import { getPagination } from "@server/utils/helpers";
 
 type Draft = {
   title: string;
-  content?: string | undefined;
+  content?: string;
   authorId: number;
+  subtitle?: string;
 };
 
 async function createDraft(d: Draft) {
@@ -14,9 +16,14 @@ async function createDraft(d: Draft) {
   return draft;
 }
 
-async function getUserDrafts(userId: number) {
-  const drafts = await draftRepo.getDrafts(userId);
-  return drafts;
+async function getUserDrafts(userId: number, pageNumber = 1) {
+  const { drafts, numberOfDrafts } = await draftRepo.getDrafts(userId);
+  const pagination = getPagination({
+    pageNumber,
+    pageSize: NUMBER_OF_ITEMS_PER_PAGE,
+    itemCount: numberOfDrafts,
+  });
+  return { ...pagination, drafts };
 }
 
 async function getDraft(draftId: number, userId: number) {

@@ -21,6 +21,7 @@ type LoginData = {
 
 async function createUser(data: CreateUserData) {
   try {
+    data.email = data.email.toLowerCase();
     const user = await authRepo.createUser(data);
     return user;
   } catch (e) {
@@ -33,6 +34,7 @@ async function createUser(data: CreateUserData) {
 }
 
 async function login(data: LoginData) {
+  data.email = data.email.toLowerCase();
   const user = await authRepo.getUserByEmail(data.email);
 
   if (!user || !compareSync(data.password, user.passwordHash)) {

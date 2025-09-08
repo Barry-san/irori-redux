@@ -4,16 +4,23 @@ import { eq } from "drizzle-orm";
 
 type CreateDraftType = {
   title: string;
+  subtitle?: string;
   content?: string;
   authorId: number;
 };
 
 function createDraft(draft: CreateDraftType) {
-  return db.insert(draftTable).values(draft).returning({
-    id: draftTable.id,
-    title: draftTable.title,
-    updatedAt: draftTable.updatedAt,
-  });
+  return (
+    db
+      .insert(draftTable)
+      .values(draft)
+      // .onConflictDoUpdate({ set: {} })
+      .returning({
+        id: draftTable.id,
+        title: draftTable.title,
+        updatedAt: draftTable.updatedAt,
+      })
+  );
 }
 
 function updateDraft(draftId: number, draft: CreateDraftType) {
@@ -28,12 +35,19 @@ function updateDraft(draftId: number, draft: CreateDraftType) {
     });
 }
 
-function getDrafts(userId: number) {
-  const drafts = db.query.draftTable.findMany({
+async function getDrafts(userId: number) {
+  const drafts = await db.query.draftTable.findMany({
     where: eq(draftTable.authorId, userId),
     orderBy: draftTable.updatedAt,
+    columns: {
+      content: false,
+    },
   });
-  return drafts;
+  const numberOfDrafts = await db.$count(
+    draftTable,
+    eq(draftTable.authorId, userId),
+  );
+  return { drafts, numberOfDrafts };
 }
 
 function getDraft(draftId: number) {

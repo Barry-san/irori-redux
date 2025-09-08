@@ -20,8 +20,8 @@ export const userTable = pgTable("user", {
 export const postTable = pgTable("post", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   title: varchar({ length: 255 }).notNull(),
-  authorName: varchar({ length: 50 }),
-  authorId: integer().references(() => userTable.id),
+  subtitle: varchar({ length: 400 }),
+  authorId: integer().references(() => userTable.id, { onDelete: "cascade" }),
   coverImage: text().notNull(),
   content: text().notNull(),
   createdAt: timestamp().defaultNow(),
@@ -30,16 +30,26 @@ export const postTable = pgTable("post", {
 export const draftTable = pgTable("draft", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   title: varchar({ length: 225 }).notNull(),
-  authorName: varchar({ length: 50 }),
-  authorId: integer().references(() => userTable.id),
+  subtitle: varchar({ length: 400 }),
+  authorId: integer().references(() => userTable.id, { onDelete: "cascade" }),
   updatedAt: timestamp().defaultNow(),
   content: text(),
+  coverImage: text(),
 });
 
 export const commentTable = pgTable("comment", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  authorId: integer().references(() => userTable.id),
-  postId: integer().references(() => postTable.id),
+  authorId: integer().references(() => userTable.id, { onDelete: "cascade" }),
+  postId: integer().references(() => postTable.id, { onDelete: "cascade" }),
   content: varchar({ length: 400 }),
   createdAt: timestamp().defaultNow(),
+});
+
+export const FollowTable = pgTable("follow", {
+  followerId: integer()
+    .references(() => userTable.id, { onDelete: "cascade" })
+    .notNull(),
+  following: integer()
+    .references(() => userTable.id, { onDelete: "cascade" })
+    .notNull(),
 });

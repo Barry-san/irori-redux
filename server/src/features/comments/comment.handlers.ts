@@ -5,9 +5,9 @@ import { createCommentSchema } from "@server/schema/commentSchema";
 import { validator } from "hono/validator";
 import { isAuthenticated } from "@server/middlewares/auth";
 
-export const commentRoutes = new Hono().basePath("/comments");
+export const commentRoutes = new Hono()
+  .basePath("/comments")
 
-commentRoutes
   .get("/:postId", async (c) => {
     const toNum = z.coerce.number();
     const postId = toNum.parse(c.req.param("postId"));
@@ -17,6 +17,7 @@ commentRoutes
     const comments = await commentsService.getPostComments(postId, pageNumber);
     return c.json({ data: comments });
   })
+
   .post(
     "/:postId",
     isAuthenticated,

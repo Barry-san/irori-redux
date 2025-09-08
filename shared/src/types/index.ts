@@ -15,11 +15,19 @@ export type Post = {
 };
 
 export type User = {
-  id: string;
+  id: number;
   username: string;
   email: string;
   createdAt: string;
-  isVerified: boolean;
-  profileImage?: string;
-  // followers : User[]
+  // isVerified: boolean;
+  profileImage: string | null;
+};
+
+export type Draft = {
+  title: string;
+  subtitle: string | null;
+  content: string | null;
+  authorId: number;
+  coverImage: string | null;
+  updatedAt: string;
 };

@@ -5,10 +5,11 @@ import { isAuthenticated } from "@server/middlewares/auth";
 import { createDraftSchema } from "@server/schema/draftSchema";
 import { z } from "zod";
 
-export const draftRoute = new Hono().basePath("/drafts");
+export const draftRoute = new Hono()
+  .basePath("/drafts")
 
-draftRoute
   .use(isAuthenticated)
+
   .post(
     "/",
     validator("json", (values) => createDraftSchema.parse(values)),
@@ -22,6 +23,11 @@ draftRoute
       return c.json({ data: res });
     },
   )
+
+  .put("/", (c) => {
+    return c.json({});
+  })
+
   .get("/", async (c) => {
     const user = c.get("user");
     const userDrafts = await draftServices.getUserDrafts(user.userId);
@@ -29,6 +35,7 @@ draftRoute
       data: userDrafts,
     });
   })
+
   .patch(
     "/:id",
     validator("json", (values) => createDraftSchema.parse(values)),
@@ -46,6 +53,7 @@ draftRoute
       });
     },
   )
+
   .get("/:id", async (c) => {
     const draftId = z.coerce.number().parse(c.req.param("id"));
     const user = c.get("user");
